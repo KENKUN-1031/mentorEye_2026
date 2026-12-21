@@ -23,8 +23,8 @@ export default function MentorCollection({ ids, mentors }: Props) {
     <section className={styles.book} aria-labelledby="collection-title">
       <header className={styles.header}>
         <Image className={styles.brandIcon} src="/brand/mentor-eye.webp" alt="MENTOR EYEのアイコン" width={88} height={88} loading="eager" />
-        <p className={styles.eyebrow}>MENTOR EYE / MY COLLECTION</p>
-        <h1 id="collection-title" className={styles.title}>メンター図鑑<span>！</span></h1>
+        <p className={styles.eyebrow}>DIGITAL SERVICE SQUARE</p>
+        <h1 id="collection-title" className={styles.title}>シルエットクイズ<span>！</span></h1>
         <p className={styles.description}>見つけたメンターが、ここに集まる。</p>
       </header>
 
