@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import Link from "next/link";
 import QuizSilhouette from "@/components/QuizSilhouette";
 import QuizAnswerForm from "@/components/QuizAnswerForm";
@@ -14,7 +15,7 @@ export default function QuizExperience({ ids, quiz }: Props) {
   return <div ref={screenRef} className={`site-shell screen-shell question-screen${ready && correct && !mentorCorrect ? " mentor-screen" : ""}`}>
     <main className="quiz-sheet">
       <div className="eyebrow">LOOK AT THE EYES. FIND THE MENTOR.</div>
-      <h1 className="title"><span>シルエット</span><span>クイズ<span className="pink">！</span></span></h1>
+      <h1 className="title"><Image className="quiz-brand-icon" src="/brand/mentor-eye.webp" alt="" width={32} height={32} loading="eager" /><span>シルエット</span><span>クイズ<span className="pink">！</span></span></h1>
       <div className="progress" aria-live="polite"><span>シルエット正解数</span><strong>{ready ? solved.length : "–"}<small> / {ids.length}</small></strong><div className="progress-dots" aria-hidden="true">{ids.map((id, i) => <i key={id} className={ready && i < solved.length ? "filled" : ""}>★</i>)}</div></div>
       <p className="mentor-progress" aria-live="polite">メンタークイズ正解数 <strong>{ready ? mentorSolved.length : "–"} / {ids.length}</strong></p>
       <>

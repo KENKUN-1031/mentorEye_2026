@@ -11,6 +11,7 @@
   padding: 28px;
 }
 .header { text-align: center; }
+.brandIcon { display: block; width: 88px; height: 88px; margin: 0 auto 12px; border-radius: 18px; }
 .eyebrow { margin: 0 0 16px; font-size: 9px; letter-spacing: 2px; }
 .title {
   margin: 0 0 18px;

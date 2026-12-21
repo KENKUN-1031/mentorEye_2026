@@ -205,6 +205,11 @@ body { font-synthesis: none; }
 }
 
 /* Use the same font stack for the document and all inherited form controls. */
+.quiz-brand-icon { display: block; width: 32px; height: 32px; flex-shrink: 0; align-self: center; border-radius: 7px; margin-right: 7px; }
+@media (max-width: 360px) {
+  .quiz-brand-icon { width: 26px; height: 26px; margin-right: 4px; }
+  .screen-shell .title { font-size: 20px; letter-spacing: -1.2px; }
+}
 :root { --quiz-font: "Mochiy Pop One", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif; }
 body { font-family: var(--quiz-font); }
 
