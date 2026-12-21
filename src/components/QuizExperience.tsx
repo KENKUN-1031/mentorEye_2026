@@ -36,7 +36,6 @@ export default function QuizExperience({ ids, quiz }: Props) {
       {quiz ? <>
         <div className="question-meta"><span>MISSION {String(ids.indexOf(quiz.id) + 1).padStart(2, "0")}</span><span>目が、ヒントだ。</span></div>
         <QuizSilhouette imagePath={quiz.imagePath}/>
-        <p className="demo-note">練習用のダミー問題です</p>
         <h2 className="question">このメンターは誰だ！？</h2>
         {!ready ? <p role="status">履歴を読み込み中…</p> : correct ? <section className="success" role="status"><span>{complete ? "★ 全問クリア！ ★" : "★ 正解！ ★"}</span><p>{complete ? "すべてのメンターを見つけたね！挑戦してくれてありがとう！" : "この問題は正解済み！会場で次のQRコードを探そう。"}</p></section> : <form onSubmit={submit}>
           <label htmlFor="mentor-name">メンター名</label><input id="mentor-name" name="answer" value={answer} onChange={e => setAnswer(e.target.value)} placeholder="メンター名を入力" maxLength={100} autoComplete="off" autoCapitalize="none" spellCheck={false} enterKeyHint="send" disabled={busy} required/>
@@ -49,7 +48,6 @@ export default function QuizExperience({ ids, quiz }: Props) {
         <h2 className="question">その目、見覚えある？</h2><p className="intro">会場に隠れたメンターを見つけよう。<br/>手がかりは、シルエットの「目」だけ！</p>
         <ol className="steps"><li><b>01</b><span>会場でシルエットの紙を探す</span></li><li><b>02</b><span>紙のQRコードを読み取る</span></li><li><b>03</b><span>メンター名を答えて全問クリア！</span></li></ol>
         <div className="scan-prompt"><span aria-hidden="true">⌗</span>さあ、会場のQRコードを探そう！</div>
-        <p className="demo-note">現在は全{ids.length}問のダミーデータで公開準備中</p>
       </>}
       {warning && <p className="storage-warning" role="alert">{warning}</p>}
       <p className="local-note">正解の記録は、このブラウザに保存されます。</p>

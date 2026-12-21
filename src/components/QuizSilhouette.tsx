@@ -11,7 +11,7 @@ export default function QuizSilhouette({ imagePath }: { imagePath: string }) {
         <span className="star star-one" aria-hidden="true">★</span>
         <Image
           src={imagePath}
-          alt="目を手がかりに答えるメンターのシルエット（ダミー画像）"
+          alt="目を手がかりに答えるメンターのシルエット"
           fill
           sizes="(max-width: 430px) calc(100vw - 90px), 412px"
           preload
@@ -21,7 +21,6 @@ export default function QuizSilhouette({ imagePath }: { imagePath: string }) {
           }}
         />
         <span className="star star-two" aria-hidden="true">✦</span>
-        <span className="sample">DEMO IMAGE</span>
       </div>
     </div>
   );
