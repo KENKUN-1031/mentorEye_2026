@@ -1,0 +1,62 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+/dist/
+
+# misc
+.DS_Store
+*.pem
+*.key
+Thumbs.db
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+*.log
+
+# local secrets (keep the environment template in Git)
+.env*
+!.env.example
+
+# Vercel local project settings and downloaded environment files
+.vercel/
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# local caches
+/.turbo/
+.eslintcache
+.stylelintcache
+
+# local implementation snapshots (not needed for deployment)
+/implementation-backup/
+
+# editor temporary files
+*.swp
+*.swo
+*~
+
+# local Codex permission setup (not application source)
+/.local-setup/

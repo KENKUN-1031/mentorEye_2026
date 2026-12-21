@@ -1,0 +1,237 @@
+@import "tailwindcss";
+:root{--pink:#e64b8a;--blue:#40aee0;--ink:#111;--background:#fff;--foreground:#111}
+@theme inline{--color-background:var(--background);--color-foreground:var(--foreground);--font-sans:"Mochiy Pop One","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:#fbfaf6;color:var(--ink);font-family:"Mochiy Pop One","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;background-image:radial-gradient(#1112 1px,transparent 1px);background-size:18px 18px}a{color:inherit}button,input{font:inherit}button,a,input{-webkit-tap-highlight-color:transparent}a:focus-visible,button:focus-visible,input:focus-visible{outline:4px solid #0075a5;outline-offset:5px}.site-shell{max-width:1040px;margin:auto;padding:0 24px}.masthead{display:flex;justify-content:space-between;align-items:center;padding:26px 0 22px;border-bottom:2px solid #111;margin-bottom:36px}.masthead a{text-decoration:none;font-weight:400;font-size:19px;letter-spacing:1px}.masthead a span{font-size:10px;letter-spacing:2px;display:block;margin-top:4px}.live-dot{font-size:11px;font-weight:400;letter-spacing:1px}.live-dot:before{content:"";display:inline-block;width:8px;height:8px;background:var(--pink);border:1px solid #111;border-radius:50%;margin-right:8px}.quiz-sheet{position:relative;background:white;border:3px solid #111;border-radius:22px;box-shadow:8px 8px 0 #111;max-width:480px;margin:0 auto;padding:28px 28px 24px}.eyebrow{text-align:center;font-size:9px;font-weight:400;letter-spacing:1.6px;margin-bottom:17px}.title{position:relative;transform:rotate(-4deg);background:var(--blue);border:3px solid #111;box-shadow:5px 5px 0 #111;border-radius:10px;padding:12px 6px 14px;margin:0 0 25px;font-size:43px;line-height:1.13;letter-spacing:-2px;font-weight:400;text-align:center;color:white;-webkit-text-stroke:1.5px #111;paint-order:stroke fill;text-shadow:2px 3px 0 #111}.title>span{display:block}.title>span:last-child{font-size:47px}.pink{color:var(--pink)}.progress{display:flex;align-items:center;gap:12px;padding:10px 0 14px;border-bottom:2px solid #111}.progress>span{font-size:12px;font-weight:400}.progress strong{font-size:30px;line-height:1}.progress small{font-size:17px}.progress-dots{display:flex;gap:4px;margin-left:auto}.progress-dots i{font-style:normal;color:#ddd;font-size:22px;-webkit-text-stroke:1px #111}.progress-dots .filled{color:var(--pink)}.question-meta{display:flex;justify-content:space-between;margin:20px 0 9px;font-size:10px;font-weight:400;letter-spacing:1px}.portrait{position:relative;overflow:hidden;background:#eaf5fa;border:3px solid #111;border-radius:12px;aspect-ratio:1.12}.portrait img{display:block;width:100%;height:100%;object-fit:contain}.star{position:absolute;z-index:1;-webkit-text-stroke:2px #111;paint-order:stroke fill}.star-one{font-size:50px;color:var(--pink);top:10px;left:15px;transform:rotate(-15deg)}.star-two{font-size:60px;color:var(--blue);right:9px;bottom:20px}.sample{position:absolute;bottom:9px;left:12px;font-size:8px;letter-spacing:2px;color:#47545b}.demo-note{text-align:center;font-size:10px;color:#606060;margin:9px 0 18px}.question{font-size:22px;letter-spacing:-1px;text-align:center;font-weight:400;margin:22px -4px 18px}label{display:block;font-size:12px;font-weight:400;margin-bottom:7px}input{width:100%;height:56px;border:2px solid #111;border-radius:9px;background:#fff;padding:0 15px;font-size:16px}input::placeholder{color:#777} .answer-button{display:flex;align-items:center;justify-content:center;gap:20px;width:100%;background:var(--pink);border:3px solid #111;border-radius:9px;box-shadow:4px 5px 0 #111;color:#111;font-size:21px;font-weight:400;padding:13px 8px;text-decoration:none;margin-top:16px;cursor:pointer;transition:transform .12s,box-shadow .12s}.answer-button span{font-size:25px}.answer-button:active{transform:translate(4px,5px);box-shadow:0 0 0 #111}.answer-button:disabled{background:#efb1ca;color:#54404a;cursor:not-allowed}.result{min-height:48px;font-size:13px;font-weight:400;text-align:center;padding-top:12px}.result p{margin:0}.home-link{display:block;text-align:center;font-size:12px;text-underline-offset:4px;margin:10px 0 20px}.local-note{font-size:10px;text-align:center;color:#666;margin:16px 0 0}.success,.celebrate{background:#fff1a5;border:2px solid #111;border-radius:10px;text-align:center;padding:20px 12px;margin:18px 0}.success>span{font-weight:400;font-size:30px;color:#a62b5d}.success p,.celebrate p{font-size:13px;line-height:1.8;margin:8px 0 0}.celebrate{animation:pop .35s ease-out;background:#e7f7ff}.celebrate>span{font-size:11px;letter-spacing:2px;font-weight:400}.celebrate h2{font-size:30px;font-weight:400;margin:6px 0;color:#a62b5d}.storage-warning{background:#fff1a5;border:2px solid #111;padding:12px;font-size:12px;line-height:1.7}.home-art{position:relative;background:#eaf5fa;border:3px solid #111;border-radius:12px;margin-top:24px;padding:22px 8px;text-align:center;overflow:hidden}.home-art>span{display:block;font-weight:400;font-size:23px;letter-spacing:1px}.mystery-eyes{background:#111;color:white;font-size:36px;border-radius:50% 50% 12% 12%;padding:22px 0 18px;margin:10px auto;width:170px;transform:rotate(-6deg)}.home-art i{position:absolute;color:var(--pink);font-size:90px;font-weight:400;right:12px;top:34px;transform:rotate(15deg);-webkit-text-stroke:2px #111}.intro{text-align:center;line-height:2;font-size:13px}.steps{list-style:none;margin:24px 0;padding:0}.steps li{display:flex;align-items:center;gap:14px;margin:13px 0;font-size:12px;font-weight:400}.steps b{background:var(--blue);border:2px solid #111;box-shadow:2px 2px 0 #111;border-radius:5px;padding:5px;font-size:15px}.scan-prompt{background:var(--pink);border-top:3px solid #111;border-bottom:3px solid #111;margin:24px -28px 18px;padding:16px 8px;text-align:center;font-size:14px;font-weight:400}.scan-prompt>span{margin-right:7px;font-size:22px}footer{text-align:center;font-size:10px;letter-spacing:1px;font-weight:400;margin:30px 0}footer span{color:var(--pink);padding:0 6px}.not-found{margin:80px auto;padding:30px;text-align:center}.not-found h1{font-size:90px;font-weight:400;margin:0}.not-found p{font-size:13px;margin:16px 0}.not-found h2{font-weight:400}@keyframes pop{from{transform:scale(.96)}to{transform:scale(1)}}@media(max-width:430px){.site-shell{padding:0 16px}.masthead{padding:18px 0;margin-bottom:26px}.quiz-sheet{padding:22px 20px 20px;box-shadow:5px 5px 0 #111}.title{font-size:36px}.title>span:last-child{font-size:40px}.eyebrow{font-size:8px;letter-spacing:1px}.question{font-size:20px}.scan-prompt{margin-left:-20px;margin-right:-20px;font-size:12px}.progress{gap:8px}.progress>span{font-size:10px}.progress-dots i{font-size:18px}.not-found{margin:40px 16px}.home-art>span{font-size:20px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Flexible widths and safe areas for iOS Safari and Android Chrome. */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-block: 24px;
+}
+body {
+  min-width: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px)
+    env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+  overflow-wrap: anywhere;
+}
+.site-shell { width: 100%; }
+.masthead { gap: 16px; flex-wrap: wrap; }
+.masthead a { display: flex; flex-direction: column; justify-content: center; min-height: 48px; }
+.quiz-sheet { width: 100%; min-width: 0; }
+.progress { flex-wrap: wrap; }
+.progress-dots { min-width: 0; max-width: 100%; flex-wrap: wrap; }
+.question-meta { gap: 12px; flex-wrap: wrap; }
+.portrait { width: 100%; }
+input { min-width: 0; min-height: 56px; font-size: 16px; scroll-margin-block: 24px; }
+.answer-button { min-height: 56px; touch-action: manipulation; }
+.home-link { display: flex; align-items: center; justify-content: center; min-height: 48px; line-height: 1.6; }
+.steps li { line-height: 1.8; }
+.steps b { flex-shrink: 0; }
+.steps span { min-width: 0; }
+.local-note, .demo-note, footer { line-height: 1.8; }
+.not-found { width: calc(100% - 48px); }
+
+@media (max-width: 430px) {
+  .title { font-size: clamp(28px, 8.4vw, 36px); }
+  .title > span:last-child { font-size: clamp(32px, 9.3vw, 40px); }
+  .question { font-size: clamp(18px, 4.7vw, 20px); margin-inline: 0; }
+  .portrait { aspect-ratio: 1; }
+  .star-one { font-size: 36px; left: 8px; top: 6px; }
+  .star-two { font-size: 44px; right: 6px; bottom: 12px; }
+  .sample { letter-spacing: 1px; font-size: 8px; }
+  .demo-note, .local-note { font-size: 11px; }
+  .eyebrow { letter-spacing: .6px; line-height: 1.6; }
+  .not-found { width: calc(100% - 40px); margin: 32px auto; padding: 24px 18px; }
+}
+@media (max-width: 360px) {
+  .site-shell { padding-inline: 12px; }
+  .quiz-sheet { padding-inline: 17px; }
+  .masthead { gap: 8px; }
+  .masthead a { font-size: 17px; }
+  .live-dot { font-size: 10px; letter-spacing: .5px; }
+  .progress-dots { gap: 2px; }
+  .progress strong { font-size: 26px; }
+  .scan-prompt { margin-inline: -17px; }
+  .steps li { gap: 10px; }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .masthead { margin-bottom: 20px; padding-block: 12px; }
+  .portrait { aspect-ratio: 1.4; }
+}
+
+/* A single portrait screen: give spare height to the image, not margins. */
+.screen-shell {
+  padding: 12px 16px;
+  min-height: calc(100svh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.screen-shell .quiz-sheet {
+  display: flex;
+  flex-direction: column;
+  height: calc(100svh - 24px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+  max-height: 900px;
+  padding: 16px 20px 10px;
+}
+.screen-shell .quiz-sheet > * { flex-shrink: 0; }
+.screen-shell .eyebrow { display: none; }
+.screen-shell .title {
+  transform: rotate(-2deg);
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  font-size: clamp(23px, 6vw, 32px);
+  letter-spacing: -1.5px;
+  line-height: 1.2;
+  margin: 0 0 10px;
+  padding: 6px 0;
+}
+.screen-shell .title > span:last-child { font-size: inherit; }
+.screen-shell .progress { padding: 4px 0 8px; gap: 8px; }
+.screen-shell .progress strong { font-size: 24px; }
+.screen-shell .progress small { font-size: 14px; }
+.screen-shell .progress-dots i { font-size: 17px; }
+.screen-shell .question-meta { margin: 8px 0 5px; }
+.screen-shell .portrait {
+  flex: 1 0 80px;
+  min-height: 80px;
+  aspect-ratio: auto;
+}
+.screen-shell .demo-note { margin: 4px 0 0; font-size: 10px; line-height: 1.4; }
+.screen-shell .question { font-size: clamp(17px, 4.8vw, 21px); margin: 8px 0; line-height: 1.4; }
+.screen-shell label { font-size: 11px; margin-bottom: 3px; }
+.screen-shell input { height: 48px; min-height: 48px; }
+.screen-shell .answer-button { min-height: 48px; margin-top: 8px; padding: 7px; font-size: 20px; }
+.screen-shell .result { min-height: 0; padding-top: 8px; font-size: 12px; line-height: 1.4; }
+.screen-shell .result:empty { padding: 0; }
+.screen-shell .home-link { margin: 6px 0 0; min-height: 44px; }
+.screen-shell .local-note { margin: 0; font-size: 10px; line-height: 1.4; }
+.screen-shell .success, .screen-shell .celebrate { margin: 8px 0; padding: 10px; }
+.screen-shell .success > span { font-size: 24px; }
+.screen-shell .success p, .screen-shell .celebrate p { line-height: 1.5; margin-top: 4px; }
+.screen-shell .storage-warning { margin: 6px 0; padding: 6px; font-size: 11px; line-height: 1.4; }
+.welcome-screen .home-art { flex: 1 0 150px; min-height: 150px; margin-top: 12px; padding: 8px; display: flex; flex-direction: column; justify-content: center; }
+.welcome-screen .home-art > span { font-size: 18px; }
+.welcome-screen .mystery-eyes { padding: 12px 0; margin-block: 5px; }
+.welcome-screen .intro { margin: 0; line-height: 1.6; }
+.welcome-screen .steps { margin: 8px 0; }
+.welcome-screen .steps li { margin: 6px 0; }
+.welcome-screen .scan-prompt { margin: 8px -20px; padding: 8px; }
+.welcome-screen .local-note { margin-top: 6px; }
+@media (max-height: 620px) {
+  .screen-shell { padding-block: 8px; }
+  .screen-shell .quiz-sheet { height: calc(100svh - 16px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)); padding-block: 10px 6px; }
+  .screen-shell .title { font-size: 23px; margin-bottom: 7px; }
+  .screen-shell .question-meta { margin-top: 4px; }
+  .screen-shell .question { margin-block: 5px; }
+  .question-screen .demo-note { display: none; }
+  .welcome-screen .home-art { flex-basis: 100px; min-height: 100px; }
+  .welcome-screen .home-art > span { font-size: 14px; }
+  .welcome-screen .mystery-eyes { font-size: 25px; padding: 5px 0; }
+}
+
+/* Lock the page itself; resize the picture to the available visible height. */
+html:has(.screen-shell), body:has(.screen-shell) {
+  overflow: hidden;
+  overscroll-behavior: none;
+  height: 100%;
+  min-height: 0;
+}
+.screen-shell {
+  position: fixed;
+  top: var(--screen-top, 0px);
+  left: 0;
+  right: 0;
+  height: var(--screen-height, 100dvh);
+  min-height: 0;
+  max-width: none;
+  overflow: hidden;
+  overscroll-behavior: none;
+  padding: calc(8px + env(safe-area-inset-top, 0px))
+    calc(16px + env(safe-area-inset-right, 0px))
+    calc(10px + env(safe-area-inset-bottom, 0px))
+    calc(16px + env(safe-area-inset-left, 0px));
+  container: screen / size;
+}
+.screen-shell .quiz-sheet {
+  height: 100%;
+  min-height: 0;
+  max-height: 900px;
+  margin: 0;
+}
+.screen-shell .portrait {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: hidden;
+}
+.screen-shell .home-art {
+  flex: 1 1 0;
+  min-height: 0;
+}
+.screen-shell .progress-dots { flex-wrap: nowrap; overflow: hidden; }
+.screen-shell .progress { flex-wrap: nowrap; }
+
+/* Keyboard-sized viewports: retain the form, shrink optional presentation. */
+@container screen (max-height: 500px) {
+  .screen-shell .quiz-sheet { padding-block: 8px; }
+  .screen-shell .title { font-size: 21px; margin-bottom: 5px; padding-block: 4px; }
+  .screen-shell .demo-note, .screen-shell .local-note,
+  .screen-shell .question-meta, .screen-shell .star,
+  .welcome-screen .home-art { display: none; }
+  .screen-shell .progress { padding-block: 2px 5px; }
+  .screen-shell .question { font-size: 17px; margin-block: 5px; }
+  .screen-shell .home-link { margin: 0; }
+  .screen-shell .result { padding-top: 4px; }
+  .screen-shell .result:empty { padding: 0; }
+  .welcome-screen .steps { margin-block: 4px; }
+  .welcome-screen .steps li { margin-block: 3px; }
+  .welcome-screen .intro { font-size: 12px; }
+}
+@container screen (max-height: 350px) {
+  .question-screen .title, .question-screen .progress,
+  .question-screen .portrait, .question-screen .question { display: none; }
+  .screen-shell .storage-warning { font-size: 10px; padding: 3px; margin-block: 3px; }
+  .welcome-screen .intro, .welcome-screen .demo-note { display: none; }
+}
+
+/* Mochiy Pop One has a single regular weight; preserve its original shapes. */
+body { font-synthesis: none; }
+.screen-shell .title { font-size: clamp(20px, 5.5vw, 28px); letter-spacing: -1px; }
+.screen-shell .question { font-size: clamp(15px, 4.2vw, 19px); }
+.screen-shell .answer-button { font-size: 18px; }
+.screen-shell .progress > span { font-size: 10px; }
+@container screen (max-height: 500px) {
+  .screen-shell .title { font-size: 20px; }
+  .screen-shell .question { font-size: 15px; }
+}
+
+/* Use the same font stack for the document and all inherited form controls. */
+:root { --quiz-font: "Mochiy Pop One", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif; }
+body { font-family: var(--quiz-font); }
+
+/* Match the border to the actual image, within the remaining screen space. */
+.screen-shell .portrait-slot {
+  flex: 1 1 0;
+  min-height: 0;
+  width: 100%;
+  container-type: size;
+  display: grid;
+  place-items: center;
+}
+.screen-shell .portrait-slot .portrait {
+  flex: none;
+  /* Account for the two 3px borders so the inner area matches the image ratio. */
+  width: min(100cqw, calc((100cqh - 6px) * var(--image-ratio) + 6px));
+  height: min(100cqh, calc((100cqw - 6px) / var(--image-ratio) + 6px));
+  max-width: 100%;
+  max-height: 100%;
+  min-height: 0;
+  aspect-ratio: auto;
+}
+@container screen (max-height: 350px) {
+  .question-screen .portrait-slot { display: none; }
+}
