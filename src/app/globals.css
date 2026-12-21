@@ -105,7 +105,6 @@ input { min-width: 0; min-height: 56px; font-size: 16px; scroll-margin-block: 24
 .screen-shell input { height: 48px; min-height: 48px; }
 .screen-shell .answer-button { min-height: 48px; margin-top: 8px; padding: 7px; font-size: 20px; }
 .screen-shell .result { min-height: 0; padding-top: 8px; font-size: 12px; line-height: 1.4; }
-.screen-shell .result:empty { padding: 0; }
 .screen-shell .home-link { margin: 6px 0 0; min-height: 44px; }
 .screen-shell .local-note { margin: 0; font-size: 10px; line-height: 1.4; }
 .screen-shell .success, .screen-shell .celebrate { margin: 8px 0; padding: 10px; }
@@ -183,7 +182,6 @@ html:has(.screen-shell), body:has(.screen-shell) {
   .screen-shell .question { font-size: 17px; margin-block: 5px; }
   .screen-shell .home-link { margin: 0; }
   .screen-shell .result { padding-top: 4px; }
-  .screen-shell .result:empty { padding: 0; }
   .welcome-screen .steps { margin-block: 4px; }
   .welcome-screen .steps li { margin-block: 3px; }
   .welcome-screen .intro { font-size: 12px; }
@@ -231,4 +229,45 @@ body { font-family: var(--quiz-font); }
 }
 @container screen (max-height: 350px) {
   .question-screen .portrait-slot { display: none; }
+}
+
+/* The written quiz keeps its full form visible before giving space to the image. */
+.screen-shell .mentor-progress {
+  margin: 6px 0 0;
+  font-size: 10px;
+  text-align: right;
+  line-height: 1.5;
+}
+.mentor-progress strong { font-weight: 400; color: #a62b5d; }
+.mentor-screen .quiz-sheet {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.screen-shell .mentor-challenge {
+  flex: 0 0 auto;
+  min-width: 0;
+  padding: 4px;
+  margin: 0 -4px;
+}
+.mentor-screen .portrait-slot { margin-bottom: 8px; }
+.stage-success {
+  background: #fff1a5;
+  border: 2px solid #111;
+  border-radius: 8px;
+  padding: 8px;
+  margin: 6px 0;
+  text-align: center;
+  color: #a62b5d;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.challenge-intro { margin: 6px 0; font-size: 11px; text-align: center; line-height: 1.6; }
+.screen-shell .mentor-challenge .question { display: block; margin: 12px 0; line-height: 1.6; }
+.mentor-challenge form { min-width: 0; }
+@container screen (max-height: 500px) {
+  .screen-shell .mentor-progress { margin-top: 2px; font-size: 9px; }
+  .mentor-screen .portrait-slot { display: none; }
+  .stage-success { margin: 4px 0; padding: 4px; font-size: 12px; }
+  .challenge-intro { display: none; }
+  .screen-shell .mentor-challenge .question { margin-block: 8px; }
 }

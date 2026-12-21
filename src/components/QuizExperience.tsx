@@ -1,52 +1,36 @@
 "use client";
 import Link from "next/link";
 import QuizSilhouette from "@/components/QuizSilhouette";
-import { useRef, useState, type FormEvent } from "react";
+import QuizAnswerForm from "@/components/QuizAnswerForm";
 import { useScreenViewport } from "@/hooks/useScreenViewport";
 import { useQuizProgress } from "@/hooks/useQuizProgress";
-type Props = { ids: string[]; quiz?: { id: string; imagePath: string } };
+type Props = { ids: string[]; quiz?: { id: string; imagePath: string; mentorQuestion: string } };
 export default function QuizExperience({ ids, quiz }: Props) {
   const screenRef = useScreenViewport();
-  const { solved, ready, warning, markSolved } = useQuizProgress(ids);
-  const [answer, setAnswer] = useState("");
-  const [busy, setBusy] = useState(false);
-  const [result, setResult] = useState<"wrong" | "error" | null>(null);
-  const lock = useRef(false);
-  const complete = ready && ids.length > 0 && ids.every(id => solved.includes(id));
+  const { solved, mentorSolved, ready, warning, markSolved } = useQuizProgress(ids);
+  const complete = ready && ids.length > 0 && ids.every(id => solved.includes(id) && mentorSolved.includes(id));
   const correct = quiz && solved.includes(quiz.id);
-  async function submit(event: FormEvent) {
-    event.preventDefault();
-    if (!quiz || lock.current || !answer.trim() || !ready) return;
-    lock.current = true; setBusy(true); setResult(null);
-    try {
-      const response = await fetch("/api/quiz/answer", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: quiz.id, answer }), signal: AbortSignal.timeout(12000) });
-      if (!response.ok) throw new Error();
-      const data = await response.json();
-      if (typeof data.correct !== "boolean") throw new Error();
-      if (data.correct) markSolved(quiz.id); else setResult("wrong");
-    } catch { setResult("error"); }
-    finally { lock.current = false; setBusy(false); }
-  }
-  return <div ref={screenRef} className={`site-shell screen-shell ${quiz ? "question-screen" : "welcome-screen"}`}>
+  const mentorCorrect = quiz && mentorSolved.includes(quiz.id);
+  return <div ref={screenRef} className={`site-shell screen-shell ${quiz ? "question-screen" : "welcome-screen"}${ready && correct && !mentorCorrect ? " mentor-screen" : ""}`}>
     <main className="quiz-sheet">
       <div className="eyebrow">LOOK AT THE EYES. FIND THE MENTOR.</div>
       <h1 className="title"><span>シルエット</span><span>クイズ<span className="pink">！</span></span></h1>
-      <div className="progress" aria-live="polite"><span>あなたの正解数</span><strong>{ready ? solved.length : "–"}<small> / {ids.length}</small></strong><div className="progress-dots" aria-hidden="true">{ids.map((id, i) => <i key={id} className={ready && i < solved.length ? "filled" : ""}>★</i>)}</div></div>
-      {complete && !quiz && <section className="celebrate" role="status"><span>★ ALL CLEAR ★</span><h2>全問クリア！</h2><p>すべてのメンターを見つけたね。<br/>挑戦してくれてありがとう！</p></section>}
+      <div className="progress" aria-live="polite"><span>シルエット正解数</span><strong>{ready ? solved.length : "–"}<small> / {ids.length}</small></strong><div className="progress-dots" aria-hidden="true">{ids.map((id, i) => <i key={id} className={ready && i < solved.length ? "filled" : ""}>★</i>)}</div></div>
+      <p className="mentor-progress" aria-live="polite">メンタークイズ正解数 <strong>{ready ? mentorSolved.length : "–"} / {ids.length}</strong></p>
+      {complete && !quiz && <section className="celebrate" role="status"><span>★ ALL CLEAR ★</span><h2>全問クリア！</h2><p>すべてのメンターとクイズをクリア！<br/>挑戦してくれてありがとう！</p></section>}
       {quiz ? <>
-        <div className="question-meta"><span>MISSION {String(ids.indexOf(quiz.id) + 1).padStart(2, "0")}</span><span>目が、ヒントだ。</span></div>
+        <div className="question-meta"><span>MISSION {String(ids.indexOf(quiz.id) + 1).padStart(2, "0")}</span><span>{correct ? "STEP 2 / 2 メンタークイズ" : "STEP 1 / 2 シルエット"}</span></div>
         <QuizSilhouette imagePath={quiz.imagePath}/>
-        <h2 className="question">このメンターは誰だ！？</h2>
-        {!ready ? <p role="status">履歴を読み込み中…</p> : correct ? <section className="success" role="status"><span>{complete ? "★ 全問クリア！ ★" : "★ 正解！ ★"}</span><p>{complete ? "すべてのメンターを見つけたね！挑戦してくれてありがとう！" : "この問題は正解済み！会場で次のQRコードを探そう。"}</p></section> : <form onSubmit={submit}>
-          <label htmlFor="mentor-name">メンター名</label><input id="mentor-name" name="answer" value={answer} onChange={e => setAnswer(e.target.value)} placeholder="メンター名を入力" maxLength={100} autoComplete="off" autoCapitalize="none" spellCheck={false} enterKeyHint="send" disabled={busy} required/>
-          <button className="answer-button" disabled={busy || !answer.trim()}>{busy ? "判定中…" : "回答する！"}<span aria-hidden="true">↗</span></button>
-          <div className="result" aria-live="polite">{result === "wrong" && <p>おしい！もう一度、目をよく見てみよう。<br/>何度でも挑戦できるよ。</p>}{result === "error" && <p role="alert">通信できませんでした。接続を確認して、もう一度「回答する！」を押してください。</p>}</div>
-        </form>}
+        {!ready ? <p role="status">履歴を読み込み中…</p> : mentorCorrect ? <section className="success" role="status"><span>{complete ? "★ 全問クリア！ ★" : "★ クイズも正解！ ★"}</span><p>{complete ? "すべてのメンターとクイズをクリア！挑戦してくれてありがとう！" : "このメンターの問題は両方クリア！会場で次のQRコードを探そう。"}</p></section> : correct ? <section className="mentor-challenge" aria-label="メンタークイズ">
+          <p className="stage-success" role="status">★ シルエット正解！</p>
+          <p className="challenge-intro">次は、このメンターについてのクイズ！</p>
+          <QuizAnswerForm key={`${quiz.id}:mentor`} id={quiz.id} stage="mentor" question={quiz.mentorQuestion} onCorrect={() => markSolved(quiz.id, "mentor")}/>
+        </section> : <QuizAnswerForm key={`${quiz.id}:silhouette`} id={quiz.id} stage="silhouette" question="このメンターは誰だ！？" onCorrect={() => markSolved(quiz.id)}/>}
         <Link className="home-link" href="/">← あそび方・進み具合を見る</Link>
       </> : <>
         <div className="home-art" aria-hidden="true"><span>WHO’S</span><div className="mystery-eyes">◉　◉</div><span>THIS MENTOR?</span><i>?</i></div>
-        <h2 className="question">その目、見覚えある？</h2><p className="intro">会場に隠れたメンターを見つけよう。<br/>手がかりは、シルエットの「目」だけ！</p>
-        <ol className="steps"><li><b>01</b><span>会場でシルエットの紙を探す</span></li><li><b>02</b><span>紙のQRコードを読み取る</span></li><li><b>03</b><span>メンター名を答えて全問クリア！</span></li></ol>
+        <h2 className="question">その目、見覚えある？</h2><p className="intro">会場に隠れたメンターを見つけよう。<br/>名前を当てたら、そのメンターのクイズに挑戦！</p>
+        <ol className="steps"><li><b>01</b><span>会場でシルエットの紙を探す</span></li><li><b>02</b><span>紙のQRコードからメンター名を答える</span></li><li><b>03</b><span>続けてメンタークイズにも答えよう！</span></li></ol>
         <div className="scan-prompt"><span aria-hidden="true">⌗</span>さあ、会場のQRコードを探そう！</div>
       </>}
       {warning && <p className="storage-warning" role="alert">{warning}</p>}

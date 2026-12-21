@@ -36,3 +36,47 @@ test('server rejects unknown ID, empty or oversized answer, malformed JSON', asy
   assert.equal((await POST(request({ id: 'zzzz', answer: 'x' }))).status, 404);
   assert.equal((await POST(new Request('http://localhost', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{' }))).status, 400);
 });
+
+test('mentor answers use their own answer set and normalize written variants', async () => {
+  for (const [id, answer] of [['a7k2', '　かれー　'], ['a7k2', 'カレーライス'], ['b3m8', 'サッカー'], ['c9p4', ' ＢＬＵＥ '], ['c9p4', '青'], ['test1', 'イヌ']]) {
+    const response = await POST(request({ id, stage: 'mentor', answer }));
+    assert.equal(response.status, 200);
+    assert.equal(response.headers.get('Cache-Control'), 'no-store');
+    assert.deepEqual(await response.json(), { correct: true });
+  }
+  for (const [stage, answer] of [['mentor', 'さくら'], ['mentor', 'カレーです'], ['silhouette', 'カレー']]) {
+    assert.deepEqual(await (await POST(request({ id: 'a7k2', stage, answer }))).json(), { correct: false });
+  }
+  assert.deepEqual(await (await POST(request({ id: 'test1', stage: 'silhouette', answer: 'ＪＲ' }))).json(), { correct: true });
+});
+
+test('mentor endpoint rejects invalid stage, missing answers, oversized requests and non-JSON', async () => {
+  for (const stage of ['unknown', null, 0, {}]) {
+    assert.equal((await POST(request({ id: 'a7k2', stage, answer: 'カレー' }))).status, 400);
+  }
+  for (const answer of ['', '　', null, 1, 'a'.repeat(101)]) {
+    assert.equal((await POST(request({ id: 'a7k2', stage: 'mentor', answer }))).status, 400);
+  }
+  assert.equal((await POST(request({ id: 'zzzz', stage: 'mentor', answer: 'カレー' }))).status, 404);
+  assert.equal((await POST(request({ id: 'a7k2', answer: 'x', extra: 'x'.repeat(4096) }))).status, 413);
+  assert.equal((await POST(new Request('http://localhost', { method: 'POST', body: 'x' }))).status, 415);
+});
+
+test('two-stage progress preserves old silhouette records without completing new quizzes', () => {
+  const { parseQuizProgress, addSolved } = load('src/lib/quizProgress.ts');
+  const ids = ['a7k2', 'b3m8'];
+  const plain = value => JSON.parse(JSON.stringify(value));
+  const old = parseQuizProgress('{"solvedQuizzes":["a7k2","a7k2","old"]}', ids);
+  assert.deepEqual(plain(old), { solvedQuizzes: ['a7k2'], solvedMentorQuizzes: [] });
+  const completed = addSolved(old, 'a7k2', 'mentor', ids);
+  assert.deepEqual(plain(completed), { solvedQuizzes: ['a7k2'], solvedMentorQuizzes: ['a7k2'] });
+  const next = addSolved(completed, 'b3m8', 'silhouette', ids);
+  assert.deepEqual(plain(next), { solvedQuizzes: ['a7k2', 'b3m8'], solvedMentorQuizzes: ['a7k2'] });
+  assert.deepEqual(plain(parseQuizProgress(JSON.stringify(next), ids)), plain(next));
+  assert.deepEqual(plain(addSolved(next, 'a7k2', 'mentor', ids)), plain(next));
+  assert.deepEqual(plain(addSolved(next, 'old', 'mentor', ids)), plain(next));
+  assert.deepEqual(plain(parseQuizProgress('{"solvedQuizzes":["a7k2"],"solvedMentorQuizzes":["a7k2","a7k2","b3m8","old"]}', ids)), plain(completed));
+  for (const value of ['null', '{}', '{"solvedQuizzes":[],"solvedMentorQuizzes":null}', '{"solvedQuizzes":[],"solvedMentorQuizzes":[2]}']) {
+    assert.throws(() => parseQuizProgress(value, ids));
+  }
+});

@@ -5,5 +5,5 @@ export default async function QuizPage({ params }: { params: Promise<{ id: strin
   const { id } = await params;
   const quiz = quizzes.find(q => q.id === id);
   if (!quiz) notFound();
-  return <QuizExperience key={id} ids={quizIds} quiz={{ id: quiz.id, imagePath: quiz.imagePath }}/>;
+  return <QuizExperience key={id} ids={quizIds} quiz={{ id: quiz.id, imagePath: quiz.imagePath, mentorQuestion: quiz.mentorQuiz.question }}/>;
 }

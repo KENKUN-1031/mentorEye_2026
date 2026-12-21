@@ -1,0 +1,7 @@
+/* Overlay feedback on reserved space so wrapping never moves the form or image. */
+.feedback { display: grid; }
+.feedback > p { grid-area: 1 / 1; align-self: start; }
+.reserve { visibility: hidden; pointer-events: none; user-select: none; }
+.feedback > p:not(.reserve) { color: #a62b5d; }
+.input { transition: border-color .18s ease, background-color .18s ease; }
+.input[aria-invalid="true"] { border-color: #a62b5d; background-color: #fff1f6; }
