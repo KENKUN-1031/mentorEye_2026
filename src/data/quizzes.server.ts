@@ -14,7 +14,7 @@ export const quizzes = [
   },
   {
     id: "test1", imagePath: "/silhouettes/test1.jpg", acceptedAnswers: ["jr", "ジュニア"],
-    mentorQuiz: { question: "このメンターの好きな動物は？", acceptedAnswers: ["犬", "いぬ", "イヌ"] },
+    mentorQuiz: { question: "あるスポーツで中学時代と代表選考会に選ばれたことがあるそのスポーツは？", acceptedAnswers: ["犬", "いぬ", "イヌ"] },
   },
 ]; // メンター情報・追加クイズの問題と正解は動作確認用。本番の内容へ差し替えてください。
 export const quizIds = quizzes.map(({ id }) => id);

@@ -6,7 +6,7 @@ import { useState } from "react";
 import { useQuizProgress } from "@/hooks/useQuizProgress";
 import styles from "./MentorCollection.module.css";
 
-type Mentor = { id: string; imagePath: string };
+type Mentor = { id: string; imagePath: string; imageWidth: number; imageHeight: number };
 type Props = { ids: string[]; mentors: Mentor[] };
 
 export default function MentorCollection({ ids, mentors }: Props) {
@@ -51,14 +51,14 @@ export default function MentorCollection({ ids, mentors }: Props) {
         <p className={styles.resultCount} role="status">{visibleMentors.length}人を表示</p>
         {visibleMentors.length === 0 && filter !== "all" && <p className={styles.notice}>{filter === "challenge" && solved.length > 0 ? "見つけたメンターのクイズは、すべてクリア！" : "会場のQRコードからメンターを見つけよう！"}</p>}
         <ul className={styles.grid}>
-          {visibleMentors.map(({ id, imagePath, number }) => {
+          {visibleMentors.map(({ id, imagePath, imageWidth, imageHeight, number }) => {
             const collected = collectedIds.has(id);
             const cleared = clearedIds.has(id);
             return <li key={id}>
-              {collected ? <Link href={`/quiz/${id}`} className={`${styles.card} ${cleared ? styles.cleared : ""}`} aria-label={`No.${number}のメンター。${cleared ? "クイズ正解済み。クイズ画面を見る" : "メンタークイズに挑戦"}`}>
+              {collected ? <Link href={`/quiz/${id}`} prefetch={false} className={`${styles.card} ${cleared ? styles.cleared : ""}`} aria-label={`No.${number}のメンター。${cleared ? "クイズ正解済み。クイズ画面を見る" : "メンタークイズに挑戦"}`}>
                 <span className={styles.number}>No.{number}</span>
                 <span className={styles.icon}>
-                  <Image src={imagePath} alt="" fill sizes="76px"/>
+                  <Image src={imagePath} alt="" width={imageWidth} height={imageHeight} sizes="76px"/>
                   {cleared && <span className={styles.medal} aria-hidden="true">★</span>}
                 </span>
                 <span className={styles.status}>{cleared ? "★ 正解！" : "クイズへ →"}</span>

@@ -25,7 +25,7 @@ export default function QuizExperience({ ids, quiz }: Props) {
           <p className="challenge-intro">次は、このメンターについてのクイズ！</p>
           <QuizAnswerForm key={`${quiz.id}:mentor`} id={quiz.id} stage="mentor" question={quiz.mentorQuestion} onCorrect={() => markSolved(quiz.id, "mentor")}/>
         </section> : <QuizAnswerForm key={`${quiz.id}:silhouette`} id={quiz.id} stage="silhouette" question="このメンターは誰だ！？" onCorrect={() => markSolved(quiz.id)}/>}
-        <Link className="home-link" href="/">← メンター図鑑へ戻る</Link>
+        <Link className="home-link" href="/" prefetch={false}>← メンター図鑑へ戻る</Link>
       </>
       {warning && <p className="storage-warning" role="alert">{warning}</p>}
       <p className="local-note">正解の記録は、このブラウザに保存されます。</p>

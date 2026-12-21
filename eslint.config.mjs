@@ -9,6 +9,8 @@ const eslintConfig = defineConfig([
   globalIgnores([
     // Default ignores of eslint-config-next:
     ".next/**",
+    ".next-verify/**",
+    "src/data/mentor-images.generated.ts",
     "out/**",
     "build/**",
     "next-env.d.ts",

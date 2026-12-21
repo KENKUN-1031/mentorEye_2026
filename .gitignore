@@ -60,3 +60,8 @@ next-env.d.ts
 
 # local Codex permission setup (not application source)
 /.local-setup/
+
+# Reproducible image outputs and isolated build verification
+/public/mentor-assets/
+/src/data/mentor-images.generated.ts
+/.next-verify/

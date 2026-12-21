@@ -1,9 +1,16 @@
 import { notFound } from "next/navigation";
 import QuizExperience from "@/components/QuizExperience";
 import { quizzes, quizIds } from "@/data/quizzes.server";
+import { getMentorImages } from "@/lib/mentorImages.server";
+
+export const dynamicParams = false;
+export function generateStaticParams() {
+  return quizIds.map(id => ({ id }));
+}
+
 export default async function QuizPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const quiz = quizzes.find(q => q.id === id);
   if (!quiz) notFound();
-  return <QuizExperience key={id} ids={quizIds} quiz={{ id: quiz.id, imagePath: quiz.imagePath, mentorQuestion: quiz.mentorQuiz.question }}/>;
+  return <QuizExperience key={id} ids={quizIds} quiz={{ id: quiz.id, imagePath: getMentorImages(quiz.imagePath).imagePath, mentorQuestion: quiz.mentorQuiz.question }}/>;
 }

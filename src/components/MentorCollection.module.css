@@ -59,24 +59,22 @@ a.card:hover { background: #eaf5ff; border-color: #111; }
 .number { font-size: 9px; letter-spacing: 1px; color: #5d6268; }
 .icon {
   position: relative;
-  display: grid;
-  place-items: center;
+  display: block;
   width: min(100%, 76px);
-  aspect-ratio: 3 / 4;
   border: 3px solid var(--pink);
   border-radius: 10px;
   background: #eaf5fa;
   box-shadow: 0 0 0 2px #111;
   margin: 4px 0;
 }
-.icon img { object-fit: contain; border-radius: 6px; }
+.icon img { display: block; width: 100%; height: auto; border-radius: 6px; }
 .status { font-size: 10px; text-align: center; line-height: 1.7; color: #a62b5d; }
-.cleared { background: #fffbed; border-color: #e6cd84; }
+.cleared { background: transparent; border-color: transparent; }
 .cleared .icon { border-color: #e5ad27; background: #fff2c7; box-shadow: 0 0 0 2px #966512, 0 0 0 4px #ffe8a1; }
 .cleared .status { color: #805809; }
 .medal { position: absolute; right: -5px; bottom: -3px; display: grid; place-items: center; width: 21px; height: 21px; border: 2px solid #805809; border-radius: 50%; background: #ffd260; color: #805809; font-size: 12px; z-index: 1; }
 .locked { background: #f5f4f0; border-style: dashed; border-color: #d4d1c8; }
-.locked .icon { border: 3px dashed #b7b5ae; box-shadow: none; background: #e9e7e0; color: #939188; font-size: 34px; }
+.locked .icon { display: grid; place-items: center; aspect-ratio: 3 / 4; border: 3px dashed #b7b5ae; box-shadow: none; background: #e9e7e0; color: #939188; font-size: 34px; }
 .locked .status { color: #737168; }
 .qrNote { display: flex; justify-content: center; align-items: center; gap: 12px; background: #ffedf4; border: 2px solid #111; border-radius: 10px; padding: 14px 8px; }
 .qrNote > span { font-size: 32px; color: #a62b5d; }

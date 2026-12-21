@@ -3,6 +3,10 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "images:prepare": "node scripts/prepare-images.mjs",
+    "predev": "npm run images:prepare",
+    "prebuild": "npm run images:prepare",
+    "pretypecheck": "npm run images:prepare",
     "dev": "next dev",
     "build": "next build --webpack",
     "start": "next start",
@@ -22,6 +26,7 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.2.10",
+    "sharp": "0.34.5",
     "tailwindcss": "^4",
     "typescript": "^5"
   },
