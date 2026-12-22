@@ -37,11 +37,11 @@ export const quizzes = [
     mentorQuiz: { question: "円周率を暗記しているのですが、何桁くらいまで言えるでしょう？", acceptedAnswers: ["100桁", "100"] },
   },
   {
-    id: "i5u3", displayName: "てらもん", imagePath: "/silhouettes/i5u3.png", acceptedAnswers: ["てらもん", "Teraemon"],
+    id: "i5u3", displayName: "てらもん", imagePath: "/silhouettes/i5u3.png", acceptedAnswers: ["てらもん", "teramon"],
     mentorQuiz: { question: "中高時代に入ってた部活は？", acceptedAnswers: ["落語研究部"] },
   },
   {
-    id: "j6v4", displayName: "ニュイ", imagePath: "/silhouettes/j6v4.png", acceptedAnswers: ["ニュイ", "にゅい", "Nui"],
+    id: "j6v4", displayName: "ニュイ", imagePath: "/silhouettes/j6v4.png", acceptedAnswers: ["ニュイ", "にゅい", "nyui"],
     mentorQuiz: { question: "このメンターの好きな映画は？", acceptedAnswers: ["アバター", "avatar"] },
   },
   {
@@ -49,15 +49,15 @@ export const quizzes = [
     mentorQuiz: { question: "中高6年間続けていたことがある", acceptedAnswers: ["朝５時おきで無遅刻", "朝5時起きで無遅刻"] },
   },
   {
-    id: "l8x6", displayName: "ちるみぃ", imagePath: "/silhouettes/l8x6.png", acceptedAnswers: ["ちるみぃ", "Chirumii"],
+    id: "l8x6", displayName: "ちるみぃ", imagePath: "/silhouettes/l8x6.png", acceptedAnswers: ["ちるみぃ", "chirumii"],
     mentorQuiz: { question: "中学・高校時代に、ある大会で全国大会に出場した経験があります。さて、何の大会でしょう？", acceptedAnswers: ["朗読大会"] },
   },
   {
-    id: "m9y7", displayName: "はーちぃ", imagePath: "/silhouettes/m9y7.png", acceptedAnswers: ["はーちぃ", "Hachi"],
+    id: "m9y7", displayName: "はーちぃ", imagePath: "/silhouettes/m9y7.png", acceptedAnswers: ["はーちぃ", "harchi"],
     mentorQuiz: { question: "小学生の頃、あるスポーツのモンゴル人選手の本名を20人ほど覚えていました。さて、何のスポーツでしょう？", acceptedAnswers: ["相撲"] },
   },
   {
-    id: "n0z8", displayName: "アポロ", imagePath: "/silhouettes/n0z8.png", acceptedAnswers: ["アポロ", "Aporo"],
+    id: "n0z8", displayName: "アポロ", imagePath: "/silhouettes/n0z8.png", acceptedAnswers: ["アポロ", "aporo"],
     mentorQuiz: { question: "ある競技で全日本チャンピオン、全アジア太平洋チャンピオン、世界7位であった", acceptedAnswers: ["英語ディベート"] },
   },
   {
