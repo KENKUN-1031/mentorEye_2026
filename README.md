@@ -34,6 +34,7 @@ npm start
 - 図鑑と「図鑑へ戻る」のリンクは `prefetch={false}`。押していない問題を自動で先読みしません。
 - `npm run dev`・`npm run build`・`npm run typecheck` の前に、`scripts/prepare-images.mjs` が `public/silhouettes/` の画像を処理します。写真は問題用（最大828×1242）と図鑑用（最大228×304）のWebPを作成し、SVGとアニメーションは原形を維持します。切り抜き・引き伸ばしはしません。
 - 生成先は `public/mentor-assets/`、対応表は `src/data/mentor-images.generated.ts`。どちらもGit管理対象外で、Vercelのビルドでも自動生成します。開発中に画像を追加・差し替えたら `npm run images:prepare` を実行してください。画像パスは `public/silhouettes/` 配下を指定します。
+- 指定した画像が対応表にない場合は、図鑑・クイズ画面に「画像準備中」を表示します。実画像を指定どおりのファイル名・拡張子で配置し、`npm run images:prepare` を実行すると反映されます。
 - 配信用画像は内容と変換設定から作るハッシュ付きURLで、`Cache-Control: public, max-age=31536000, immutable` を設定します。画像を差し替えるとURLも変わります。
 - `images.unoptimized: true` により、閲覧時のVercel Image Optimizationは利用しません。未圧縮の原本を直接配る代わりに、上記で生成した小さな画像を配ります。今後別の画像コンポーネントを追加する場合も、原本サイズに注意してください。
 - 図鑑画像は既定の遅延読み込み。履歴はlocalStorageに保存し、DB・ポーリングは使用しません。サーバー処理は回答ボタンを押したときのAPIのみです。APIは正誤だけを返し、正解配列は公開しません。

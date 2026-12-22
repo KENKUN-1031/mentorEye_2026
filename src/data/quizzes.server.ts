@@ -1,19 +1,67 @@
 import "server-only";
 export const quizzes = [
   {
-    id: "a7k2", displayName: "さくら", imagePath: "/silhouettes/a7k2.svg", acceptedAnswers: ["さくら", "さくら先生"],
+    id: "a7k2", displayName: "ほのぴ", imagePath: "/silhouettes/a7k2.png", acceptedAnswers: ["ほのぴ", "honopi"],
     mentorQuiz: { question: "このメンターの好きな食べ物は？", acceptedAnswers: ["カレー", "カレーライス"] },
   },
   {
-    id: "b3m8", displayName: "そら", imagePath: "/silhouettes/b3m8.svg", acceptedAnswers: ["そら", "そら先生"],
+    id: "b3m8", displayName: "やいまる", imagePath: "/silhouettes/b3m8.png", acceptedAnswers: ["やいまる", "yaimaru"],
     mentorQuiz: { question: "このメンターの好きなスポーツは？", acceptedAnswers: ["サッカー", "さっかー"] },
   },
   {
-    id: "c9p4", displayName: "りん", imagePath: "/silhouettes/c9p4.svg", acceptedAnswers: ["りん", "Rin"],
-    mentorQuiz: { question: "このメンターの好きな色は？", acceptedAnswers: ["青", "あお", "青色", "あおいろ", "ブルー", "blue"] },
+    id: "c9p4", displayName: "Jr", imagePath: "/silhouettes/c9p4.png", acceptedAnswers: ["Jr", "jr", "ジュニア"],
+    mentorQuiz: { question: "去年一年間で行った国の数は？", acceptedAnswers: ["25カ国", "25"] },
   },
   {
-    id: "test1", displayName: "jr", imagePath: "/silhouettes/test1.jpg", acceptedAnswers: ["jr", "ジュニア"],
+    id: "d5n6", displayName: "わきそう", imagePath: "/silhouettes/d5n6.png", acceptedAnswers: ["わきそう", "Wakisou"],
+    mentorQuiz: { question: "高校時代片道40分かけて通学していました。何で通っていたでしょう？", acceptedAnswers: ["自転車", "じてんしゃ", "チャリ", "ちゃり"] },
+  },
+  {
+    id: "e1q9", displayName: "KURO", imagePath: "/silhouettes/e1q9.png", acceptedAnswers: ["KURO", "kuro", "くろ", "クロ"],
+    mentorQuiz: { question: "あるスポーツで中学時代と代表選考会に選ばれたことがあるそのスポーツは？", acceptedAnswers: ["バスケ", "basketball"] },
+  },
+  {
+    id: "f2r0", displayName: "だーす", imagePath: "/silhouettes/f2r0.png", acceptedAnswers: ["だーす", "Dars"],
+    mentorQuiz: { question: "書道何段でしょうか？", acceptedAnswers: ["8段", "8"] },
+  },
+  {
+    id: "g2t8", displayName: "さりゅ", imagePath: "/silhouettes/g2t8.png", acceptedAnswers: ["さりゅ", "saryu"],
+    mentorQuiz: { question: "全日本2位になったことがある格闘技は？", acceptedAnswers: ["テコンドー", "Taekwondo"] },
+  },
+  {
+    id: "g3s1", displayName: "きよ", imagePath: "/silhouettes/g3s1.png", acceptedAnswers: ["きよ", "Kiyo"],
+    mentorQuiz: { question: "実は過去に、今とは違う髪型をしていた時期があります。さて、どんな髪型だったでしょう？", acceptedAnswers: ["ツーブロックマッシュ", "ツーブロマッシュ"] },
+  },
+  {
+    id: "h4t2", displayName: "えーえす", imagePath: "/silhouettes/h4t2.png", acceptedAnswers: ["えーえす", "AS"],
+    mentorQuiz: { question: "円周率を暗記しているのですが、何桁くらいまで言えるでしょう？", acceptedAnswers: ["100桁", "100"] },
+  },
+  {
+    id: "i5u3", displayName: "てらもん", imagePath: "/silhouettes/i5u3.png", acceptedAnswers: ["てらもん", "Teraemon"],
+    mentorQuiz: { question: "中高時代に入ってた部活は？", acceptedAnswers: ["落語研究部"] },
+  },
+  {
+    id: "j6v4", displayName: "ニュイ", imagePath: "/silhouettes/j6v4.png", acceptedAnswers: ["ニュイ", "にゅい", "Nui"],
+    mentorQuiz: { question: "このメンターの好きな映画は？", acceptedAnswers: ["アバター", "avatar"] },
+  },
+  {
+    id: "k7w5", displayName: "しろ", imagePath: "/silhouettes/k7w5.png", acceptedAnswers: ["しろ", "Shiro", "shiro"],
+    mentorQuiz: { question: "中高6年間続けていたことがある", acceptedAnswers: ["朝５時おきで無遅刻", "朝5時起きで無遅刻"] },
+  },
+  {
+    id: "l8x6", displayName: "ちるみぃ", imagePath: "/silhouettes/l8x6.png", acceptedAnswers: ["ちるみぃ", "Chirumii"],
+    mentorQuiz: { question: "中学・高校時代に、ある大会で全国大会に出場した経験があります。さて、何の大会でしょう？", acceptedAnswers: ["朗読大会"] },
+  },
+  {
+    id: "m9y7", displayName: "はーちぃ", imagePath: "/silhouettes/m9y7.png", acceptedAnswers: ["はーちぃ", "Hachi"],
+    mentorQuiz: { question: "小学生の頃、あるスポーツのモンゴル人選手の本名を20人ほど覚えていました。さて、何のスポーツでしょう？", acceptedAnswers: ["相撲"] },
+  },
+  {
+    id: "n0z8", displayName: "アポロ", imagePath: "/silhouettes/n0z8.png", acceptedAnswers: ["アポロ", "Aporo"],
+    mentorQuiz: { question: "ある競技で全日本チャンピオン、全アジア太平洋チャンピオン、世界7位であった", acceptedAnswers: ["英語ディベート"] },
+  },
+  {
+    id: "test1", displayName: "テスト", imagePath: "/silhouettes/test1.jpg", acceptedAnswers: ["テスト", "test"],
     mentorQuiz: { question: "あるスポーツで中学時代と代表選考会に選ばれたことがあるそのスポーツは？", acceptedAnswers: ["犬", "いぬ", "イヌ"] },
   },
 ]; // メンター情報・追加クイズの問題と正解は動作確認用。本番の内容へ差し替えてください。

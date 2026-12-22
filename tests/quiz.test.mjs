@@ -23,8 +23,8 @@ test('filters stale IDs, deduplicates and rejects corrupt storage', () => {
   assert.equal(parseProgress(null, ['a7k2']).length, 0);
   for (const value of ['{', 'null', '{}', '{"solvedQuizzes":[2]}']) assert.throws(() => parseProgress(value, []));
 });
-test('server accepts all dummy answers and variants, rejects incorrect answers, returns only correctness', async () => {
-  for (const [id, answer] of [['a7k2', '　サクラ　'], ['a7k2', 'さくら先生'], ['b3m8', 'ｿﾗ'], ['b3m8', 'そら先生'], ['c9p4', 'ＲＩＮ'], ['c9p4', 'リン']]) {
+test('server accepts current mentor names and variants, rejects incorrect answers, returns only correctness', async () => {
+  for (const [id, answer] of [['a7k2', '　ホノピ　'], ['a7k2', 'ＨＯＮＯＰＩ'], ['b3m8', 'ﾔｲﾏﾙ'], ['b3m8', 'YAIMARU'], ['c9p4', 'ＪＲ'], ['c9p4', 'ジュニア']]) {
     const response = await POST(request({ id, answer }));
     assert.equal(response.status, 200);
     assert.deepEqual(await response.json(), { correct: true });
@@ -38,7 +38,7 @@ test('server rejects unknown ID, empty or oversized answer, malformed JSON', asy
 });
 
 test('mentor answers use their own answer set and normalize written variants', async () => {
-  for (const [id, answer] of [['a7k2', '　かれー　'], ['a7k2', 'カレーライス'], ['b3m8', 'サッカー'], ['c9p4', ' ＢＬＵＥ '], ['c9p4', '青'], ['test1', 'イヌ']]) {
+  for (const [id, answer] of [['a7k2', '　かれー　'], ['a7k2', 'カレーライス'], ['b3m8', 'サッカー'], ['c9p4', ' ２５カ国 '], ['c9p4', '25'], ['test1', 'イヌ']]) {
     const response = await POST(request({ id, stage: 'mentor', answer }));
     assert.equal(response.status, 200);
     assert.equal(response.headers.get('Cache-Control'), 'no-store');
@@ -47,7 +47,25 @@ test('mentor answers use their own answer set and normalize written variants', a
   for (const [stage, answer] of [['mentor', 'さくら'], ['mentor', 'カレーです'], ['silhouette', 'カレー']]) {
     assert.deepEqual(await (await POST(request({ id: 'a7k2', stage, answer }))).json(), { correct: false });
   }
-  assert.deepEqual(await (await POST(request({ id: 'test1', stage: 'silhouette', answer: 'ＪＲ' }))).json(), { correct: true });
+  assert.deepEqual(await (await POST(request({ id: 'test1', stage: 'silhouette', answer: 'ＴＥＳＴ' }))).json(), { correct: true });
+});
+
+test('missing mentor images use an existing placeholder while prepared images keep their assets', () => {
+  const { getMentorImages } = load('src/lib/mentorImages.server.ts');
+  const { mentorImages } = load('src/data/mentor-images.generated.ts');
+  const { quizzes } = load('src/data/quizzes.server.ts');
+  const prepared = getMentorImages('/silhouettes/test1.jpg');
+  assert.equal(JSON.stringify(prepared), JSON.stringify(mentorImages['/silhouettes/test1.jpg']));
+  const missing = getMentorImages('/silhouettes/not-added.png');
+  assert.equal(missing.imagePath, '/image-placeholder.svg');
+  assert.equal(missing.thumbnailPath, '/image-placeholder.svg');
+  for (const quiz of quizzes) {
+    const image = getMentorImages(quiz.imagePath);
+    assert.ok(image.thumbnailWidth > 0 && image.thumbnailHeight > 0);
+    for (const path of [image.imagePath, image.thumbnailPath]) {
+      assert.ok(fs.existsSync('public' + path), `Missing asset for ${quiz.id}: ${path}`);
+    }
+  }
 });
 
 test('mentor endpoint rejects invalid stage, missing answers, oversized requests and non-JSON', async () => {
