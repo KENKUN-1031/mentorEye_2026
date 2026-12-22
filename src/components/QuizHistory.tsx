@@ -62,7 +62,6 @@ export default function QuizHistory({ ids, mentors }: Props) {
               <Link href={`/quiz/${id}`} prefetch={false} className={styles.record} aria-label={`ログ${entry}、${displayName}、ミッション${mission}。シルエット正解済み。${cleared ? "メンタークイズ正解済み。記録を見る" : "メンタークイズの続きに挑戦"}`}>
                 <span className={styles.thumbnail}><Image src={imagePath} alt="" width={imageWidth} height={imageHeight} sizes="64px" /></span>
                 <span className={styles.recordBody}>
-                  <span className={styles.recordMeta}>LOG {String(entry).padStart(2, "0")}<span>MISSION {mission}</span></span>
                   <span className={styles.recordTitle}>{displayName}</span>
                   <span className={styles.silhouetteStatus}>✓ シルエット正解！</span>
                   <span className={`${styles.status} ${cleared ? styles.cleared : ""}`}>{cleared ? "✓ メンタークイズも正解" : "メンタークイズはこれから"}</span>

@@ -59,18 +59,16 @@
 .entry:last-child::before { display: none; }
 .entry::after { content: ""; position: absolute; left: 0; top: 20px; width: 12px; height: 12px; background: var(--blue); border: 2px solid #111; border-radius: 50%; }
 .entry:first-child::after { background: var(--pink); }
-.record { display: flex; align-items: center; gap: 18px; padding: 16px; border: 2px solid #111; border-radius: 12px; background: #f6fbff; text-decoration: none; transition: background-color .18s; }
+.record { display: flex; align-items: center; gap: 18px; padding: 12px 16px; border: 2px solid #111; border-radius: 12px; background: #f6fbff; text-decoration: none; transition: background-color .18s; }
 .record:hover { background: #eaf5ff; }
 .thumbnail { flex: 0 0 64px; overflow: hidden; border: 2px solid #111; border-radius: 8px; background: #eaf5fa; }
 .thumbnail img { display: block; width: 100%; height: auto; }
 .recordBody { flex: 1; min-width: 0; }
-.recordMeta { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; font-size: 9px; line-height: 1.7; letter-spacing: 1px; color: #a62b5d; }
-.recordMeta > span { color: #666; font-size: 8px; }
-.recordTitle { display: block; margin-top: 6px; font-size: 16px; line-height: 1.7; overflow-wrap: anywhere; }
-.silhouetteStatus { display: block; margin-top: 6px; font-size: 10px; line-height: 1.8; color: #a62b5d; }
-.status { display: block; margin-top: 6px; font-size: 10px; line-height: 1.8; color: #666; }
+.recordTitle { display: block; font-size: 16px; line-height: 1.7; overflow-wrap: anywhere; }
+.silhouetteStatus { display: block; margin-top: 4px; font-size: 10px; line-height: 1.8; color: #a62b5d; }
+.status { display: block; margin-top: 4px; font-size: 10px; line-height: 1.8; color: #666; }
 .cleared { color: #805809; }
-.recordAction { display: block; margin-top: 10px; font-size: 11px; line-height: 1.8; color: #a62b5d; }
+.recordAction { display: block; margin-top: 6px; font-size: 11px; line-height: 1.8; color: #a62b5d; }
 .qrNote { display: flex; justify-content: center; align-items: center; gap: 12px; background: #ffedf4; border: 2px solid #111; border-radius: 10px; padding: 14px 8px; }
 .qrNote > span { font-size: 32px; color: #a62b5d; }
 .qrNote p { margin: 0; font-size: 11px; line-height: 1.9; }
@@ -91,7 +89,7 @@
   .filters { gap: 6px; }
   .filters button { padding-inline: 7px; font-size: 9px; }
   .entry { padding-left: 20px; }
-  .record { gap: 12px; padding: 12px 10px; }
+  .record { gap: 12px; padding: 10px; }
   .thumbnail { flex-basis: 56px; }
   .recordTitle { font-size: 13px; }
   .status { font-size: 9px; }
