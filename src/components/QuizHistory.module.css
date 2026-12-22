@@ -66,7 +66,8 @@
 .recordBody { flex: 1; min-width: 0; }
 .recordMeta { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; font-size: 9px; line-height: 1.7; letter-spacing: 1px; color: #a62b5d; }
 .recordMeta > span { color: #666; font-size: 8px; }
-.recordTitle { display: block; margin-top: 6px; font-size: 16px; line-height: 1.7; }
+.recordTitle { display: block; margin-top: 6px; font-size: 16px; line-height: 1.7; overflow-wrap: anywhere; }
+.silhouetteStatus { display: block; margin-top: 6px; font-size: 10px; line-height: 1.8; color: #a62b5d; }
 .status { display: block; margin-top: 6px; font-size: 10px; line-height: 1.8; color: #666; }
 .cleared { color: #805809; }
 .recordAction { display: block; margin-top: 10px; font-size: 11px; line-height: 1.8; color: #a62b5d; }

@@ -6,7 +6,7 @@ import { useState } from "react";
 import { useQuizProgress } from "@/hooks/useQuizProgress";
 import styles from "./QuizHistory.module.css";
 
-type Mentor = { id: string; imagePath: string; imageWidth: number; imageHeight: number };
+type Mentor = { id: string; displayName: string; imagePath: string; imageWidth: number; imageHeight: number };
 type Props = { ids: string[]; mentors: Mentor[] };
 type Filter = "all" | "challenge" | "cleared";
 
@@ -56,14 +56,15 @@ export default function QuizHistory({ ids, mentors }: Props) {
         <p className={styles.resultCount} role="status">{visibleHistory.length}件のログ</p>
         {visibleHistory.length === 0 && <p className={styles.notice}>{filter === "challenge" ? "記録したメンターのクイズは、すべて正解済み！" : "メンタークイズに正解すると、ここに表示されるよ。"}</p>}
         <ol className={styles.timeline} aria-label="シルエットに正解した順の履歴（新しい順）">
-          {visibleHistory.map(({ id, imagePath, imageWidth, imageHeight, entry, mission }) => {
+          {visibleHistory.map(({ id, displayName, imagePath, imageWidth, imageHeight, entry, mission }) => {
             const cleared = clearedIds.has(id);
             return <li key={id} className={styles.entry}>
-              <Link href={`/quiz/${id}`} prefetch={false} className={styles.record} aria-label={`ログ${entry}、ミッション${mission}。シルエット正解済み。${cleared ? "メンタークイズ正解済み。記録を見る" : "メンタークイズの続きに挑戦"}`}>
+              <Link href={`/quiz/${id}`} prefetch={false} className={styles.record} aria-label={`ログ${entry}、${displayName}、ミッション${mission}。シルエット正解済み。${cleared ? "メンタークイズ正解済み。記録を見る" : "メンタークイズの続きに挑戦"}`}>
                 <span className={styles.thumbnail}><Image src={imagePath} alt="" width={imageWidth} height={imageHeight} sizes="64px" /></span>
                 <span className={styles.recordBody}>
                   <span className={styles.recordMeta}>LOG {String(entry).padStart(2, "0")}<span>MISSION {mission}</span></span>
-                  <span className={styles.recordTitle}>シルエット正解！</span>
+                  <span className={styles.recordTitle}>{displayName}</span>
+                  <span className={styles.silhouetteStatus}>✓ シルエット正解！</span>
                   <span className={`${styles.status} ${cleared ? styles.cleared : ""}`}>{cleared ? "✓ メンタークイズも正解" : "メンタークイズはこれから"}</span>
                   <span className={styles.recordAction}>{cleared ? "記録を見る" : "続きに挑戦"}<span aria-hidden="true"> →</span></span>
                 </span>
