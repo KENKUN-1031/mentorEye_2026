@@ -73,9 +73,9 @@ Production / Preview / Development の適用先を選んでから再デプロイ
 5. Build Command は `npm run build`、Output Directory は既定値のままにします。
 6. 必要な環境変数を設定して Deploy します。
 
-標準の Next.js 構成なので `vercel.json` は不要です。
+`vercel.json` の `git.deploymentEnabled` で、自動デプロイは `deploy` ブランチだけに限定しています。作業ブランチへのプッシュではプレビューデプロイも起動しません。この設定は、設定ファイルを含むブランチに適用されます。
 `package.json` の `engines.node` で Node.js 24 系を指定しています。
-初回デプロイ後は、連携した Git の更新から自動デプロイできます。
+`deploy` ブランチへのマージ・プッシュは、明示的なデプロイ指示がある場合のみ行います。通常の作業では現在の作業ブランチにだけプッシュし、他のブランチにはマージしません。
 
 参考: [Next.js on Vercel](https://vercel.com/docs/frameworks/full-stack/nextjs)、
 [Node.js versions](https://vercel.com/docs/functions/runtimes/node-js/node-js-versions)。
