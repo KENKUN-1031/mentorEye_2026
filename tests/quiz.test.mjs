@@ -38,7 +38,7 @@ test('server rejects unknown ID, empty or oversized answer, malformed JSON', asy
 });
 
 test('mentor answers use their own answer set and normalize written variants', async () => {
-  for (const [id, answer] of [['a7k2', '　かれー　'], ['a7k2', 'カレーライス'], ['b3m8', 'サッカー'], ['c9p4', ' ２５カ国 '], ['c9p4', '25'], ['test1', 'イヌ']]) {
+  for (const [id, answer] of [['a7k2', '　田中直樹　'], ['a7k2', 'ココリコ田中'], ['b3m8', 'フクシャキン'], ['j6v4', '動物の鳴き真似'], ['c9p4', ' ２５カ国 '], ['c9p4', '25'], ['test1', 'イヌ']]) {
     const response = await POST(request({ id, stage: 'mentor', answer }));
     assert.equal(response.status, 200);
     assert.equal(response.headers.get('Cache-Control'), 'no-store');

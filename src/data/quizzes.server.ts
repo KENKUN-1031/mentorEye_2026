@@ -2,11 +2,11 @@ import "server-only";
 export const quizzes = [
   {
     id: "a7k2", displayName: "ほのぴ", imagePath: "/silhouettes/a7k2.png", acceptedAnswers: ["ほのぴ", "honopi"],
-    mentorQuiz: { question: "このメンターの好きな食べ物は？", acceptedAnswers: ["カレー", "カレーライス"] },
+    mentorQuiz: { question: "前、番組で自分が制作したアプリをある芸能人に褒めてもらったことがある。さて、その芸能人は誰でしょう？", acceptedAnswers: ["ココリコの田中直樹さん", "ココリコ田中", "田中", "田中直樹"] },
   },
   {
     id: "b3m8", displayName: "やいまる", imagePath: "/silhouettes/b3m8.png", acceptedAnswers: ["やいまる", "yaimaru"],
-    mentorQuiz: { question: "このメンターの好きなスポーツは？", acceptedAnswers: ["サッカー", "さっかー"] },
+    mentorQuiz: { question: "1番好きな筋肉は？", acceptedAnswers: ["腹斜筋", "ふくしゃきん"] },
   },
   {
     id: "c9p4", displayName: "Jr", imagePath: "/silhouettes/c9p4.png", acceptedAnswers: ["Jr", "jr", "ジュニア"],
@@ -42,7 +42,7 @@ export const quizzes = [
   },
   {
     id: "j6v4", displayName: "ニュイ", imagePath: "/silhouettes/j6v4.png", acceptedAnswers: ["ニュイ", "にゅい", "nyui"],
-    mentorQuiz: { question: "このメンターの好きな映画は？", acceptedAnswers: ["アバター", "avatar"] },
+    mentorQuiz: { question: "とある特技から、小学校の校長先生からアニマルと呼ばれていた、なんの特技？", acceptedAnswers: ["動物の鳴き真似", "どうぶつのだきまね"] },
   },
   {
     id: "k7w5", displayName: "しろ", imagePath: "/silhouettes/k7w5.png", acceptedAnswers: ["しろ", "Shiro", "shiro"],
