@@ -34,7 +34,7 @@ export const quizzes = [
   },
   {
     id: "h4t2", displayName: "えーえす", imagePath: "/silhouettes/h4t2.jpeg", acceptedAnswers: ["えーえす", "AS"],
-    mentorQuiz: { question: "円周率を暗記しているのですが、何桁くらいまで言えるでしょう？", acceptedAnswers: ["100桁", "100"] },
+    mentorQuiz: { question: "えーえすが天パになったのは何歳から？", acceptedAnswers: ["13歳", "13"] },
   },
   {
     id: "i5u3", displayName: "てらもん", imagePath: "/silhouettes/i5u3.jpeg", acceptedAnswers: ["てらもん", "teramon"],
@@ -62,7 +62,7 @@ export const quizzes = [
   },
   {
     id: "o1a9", displayName: "こなん", imagePath: "/silhouettes/o1a9.jpeg", acceptedAnswers: ["こなん", "conan"],
-    mentorQuiz: { question: "てすとおおお", acceptedAnswers: ["てすと"] },
+    mentorQuiz: { question: "「こなん」は本名ですが、その由来はなんでしょう", acceptedAnswers: ["誰とも被らない最後がんで終わる名前"] },
   },
   {
     id: "test1", displayName: "テスト", imagePath: "/silhouettes/test1.jpg", acceptedAnswers: ["テスト", "test"],
