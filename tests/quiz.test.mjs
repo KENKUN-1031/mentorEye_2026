@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import ts from 'typescript';
 import vm from 'node:vm';
+import sharp from 'sharp';
 function load(path) {
   const exports = {};
   const source = ts.transpileModule(fs.readFileSync(path, 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 } }).outputText;
@@ -66,6 +67,37 @@ test('missing mentor images use an existing placeholder while prepared images ke
       assert.ok(fs.existsSync('public' + path), `Missing asset for ${quiz.id}: ${path}`);
     }
   }
+});
+
+test('original photos match quiz IDs, fit delivery sizes, and preserve their upright aspect ratio', async () => {
+  const { getMentorImages, getMentorOriginal } = load('src/lib/mentorImages.server.ts');
+  const { quizzes } = load('src/data/quizzes.server.ts');
+  const { mentorImages } = load('src/data/mentor-images.generated.ts');
+  const files = fs.readdirSync('public/mentororiginal');
+  for (const filename of files) {
+    const id = filename.split('_')[0];
+    const quiz = quizzes.find(quiz => quiz.id === id);
+    assert.ok(quiz, `Original photo has no matching quiz: ${filename}`);
+    const image = getMentorOriginal(id, quiz.imagePath);
+    assert.equal(JSON.stringify(image), JSON.stringify(mentorImages['/mentororiginal/' + filename]));
+    assert.notEqual(image.imagePath, getMentorImages(quiz.imagePath).imagePath);
+    assert.ok(image.imageWidth <= 828 && image.imageHeight <= 1242);
+    assert.ok(image.thumbnailWidth <= 228 && image.thumbnailHeight <= 304);
+    const source = await sharp('public/mentororiginal/' + filename).metadata();
+    const rotated = source.orientation >= 5 && source.orientation <= 8;
+    const ratio = rotated ? source.height / source.width : source.width / source.height;
+    for (const [asset, width, height] of [
+      [image.imagePath, image.imageWidth, image.imageHeight],
+      [image.thumbnailPath, image.thumbnailWidth, image.thumbnailHeight],
+    ]) {
+      const output = await sharp('public' + asset).metadata();
+      assert.equal(output.width, width);
+      assert.equal(output.height, height);
+      assert.ok(Math.abs(width - height * ratio) <= 1, `Cropped or stretched photo: ${filename}`);
+      assert.ok(!output.orientation || output.orientation === 1);
+    }
+  }
+  assert.equal(JSON.stringify(getMentorOriginal('test1', '/silhouettes/test1.jpg')), JSON.stringify(getMentorImages('/silhouettes/test1.jpg')));
 });
 
 test('mentor endpoint rejects invalid stage, missing answers, oversized requests and non-JSON', async () => {

@@ -254,7 +254,7 @@ body { font-family: var(--quiz-font); }
   padding: 4px;
   margin: 0 -4px;
 }
-.mentor-screen .portrait-slot { margin-bottom: 8px; }
+.mentor-screen .portrait-slot { min-height: clamp(100px, 22cqh, 220px); margin-bottom: 8px; }
 .stage-success {
   background: #fff1a5;
   border: 2px solid #111;
@@ -267,6 +267,56 @@ body { font-family: var(--quiz-font); }
   line-height: 1.5;
 }
 .challenge-intro { margin: 6px 0; font-size: 11px; text-align: center; line-height: 1.6; }
+
+/* Play once on a correct answer, after the original photo has loaded. */
+.portrait-reveal-pending img { opacity: 0; }
+.portrait-reveal { animation: portrait-pop 850ms ease-out both; }
+.portrait-reveal img { animation: portrait-photo 700ms ease-out both; }
+.portrait-reveal::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 20%, #fff9 48%, transparent 75%);
+  animation: portrait-shine 850ms ease-out both;
+}
+.portrait-sparkles { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+.portrait-sparkles i {
+  position: absolute;
+  font-style: normal;
+  font-size: clamp(20px, 6vw, 34px);
+  color: #ffe474;
+  -webkit-text-stroke: 1px #a62b5d;
+  animation: portrait-sparkle 950ms ease-out both;
+}
+.portrait-sparkles i:nth-child(1) { left: 8%; top: 12%; }
+.portrait-sparkles i:nth-child(2) { right: 10%; top: 20%; animation-delay: 70ms; }
+.portrait-sparkles i:nth-child(3) { left: 18%; bottom: 16%; animation-delay: 140ms; }
+.portrait-sparkles i:nth-child(4) { right: 12%; bottom: 10%; animation-delay: 100ms; }
+.portrait-sparkles i:nth-child(5) { left: 44%; top: 6%; animation-delay: 180ms; }
+.portrait-sparkles i:nth-child(6) { right: 4%; top: 50%; animation-delay: 220ms; }
+@keyframes portrait-pop {
+  0% { transform: scale(.96); box-shadow: 0 0 0 0 #e64b8a00; }
+  40% { transform: scale(1); box-shadow: 0 0 20px 4px #e64b8a66; }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 #e64b8a00; }
+}
+@keyframes portrait-photo {
+  from { opacity: 0; transform: scale(1.06); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes portrait-shine {
+  from { transform: translateX(-120%); opacity: 0; }
+  25% { opacity: 1; }
+  to { transform: translateX(120%); opacity: 0; }
+}
+@keyframes portrait-sparkle {
+  from { opacity: 0; transform: translateY(10px) scale(.4) rotate(-20deg); }
+  25% { opacity: 1; }
+  to { opacity: 0; transform: translateY(-22px) scale(1.15) rotate(20deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portrait-reveal::after, .portrait-sparkles { display: none; }
+}
 .screen-shell .mentor-challenge .question { display: block; margin: 12px 0; line-height: 1.6; }
 .mentor-challenge form { min-width: 0; }
 @container screen (max-height: 500px) {
