@@ -1,4 +1,6 @@
 import type { Metadata, Viewport } from "next";
+import QuizQrScanner from "@/components/QuizQrScanner";
+import { quizIds } from "@/data/quizzes.server";
 import "./globals.css";
 
 export const viewport: Viewport = {
@@ -31,7 +33,7 @@ export default function RootLayout({
           href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&display=swap"
         />
       </head>
-      <body className="min-h-full">{children}</body>
+      <body className="min-h-full">{children}<QuizQrScanner ids={quizIds} /></body>
     </html>
   );
 }
